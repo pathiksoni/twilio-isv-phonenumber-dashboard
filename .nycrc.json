@@ -1,0 +1,12 @@
+{
+  "extension": [".ts"],
+  "exclude": [
+    "**/*.d.ts",
+    "**/*.test.ts",
+    "coverage/**",
+    "dist/**",
+    "node_modules/**"
+  ],
+  "reporter": ["text", "html", "lcov"],
+  "all": true
+}

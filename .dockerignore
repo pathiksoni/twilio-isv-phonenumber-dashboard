@@ -1,0 +1,50 @@
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Documentation
+*.md
+!README.md
+docs/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.*
+
+# Database (will be mounted as volume)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs (will be mounted as volume)
+logs/
+*.log
+
+# Build artifacts
+dist/
+build/
+
+# Testing
+coverage/
+.nyc_output/
+tests/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp

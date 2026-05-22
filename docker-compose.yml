@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  twilio-explorer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: twilio-number-explorer
+    image: twilio-number-explorer:latest
+
+    ports:
+      - "${PORT:-3000}:3000"
+
+    volumes:
+      # Persist database
+      - ./data:/app/data
+      # Persist logs
+      - ./logs:/app/logs
+
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=3000
+      - DB_PATH=/app/data/twilio-explorer.db
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - SYNC_CONCURRENCY=${SYNC_CONCURRENCY:-5}
+      - SYNC_BATCH_SIZE=${SYNC_BATCH_SIZE:-250}
+      - SESSION_SECRET=${SESSION_SECRET:-change-me-in-production}
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Optional: Add volume definitions for better control
+volumes:
+  data:
+    driver: local
+  logs:
+    driver: local
